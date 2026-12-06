@@ -28,6 +28,7 @@ import {
   Mail,
   Activity,
   Megaphone,
+  Scale,
 } from "lucide-react";
 import {
   Sidebar,
@@ -98,6 +99,7 @@ const navItems: NavGroup[] = [
       { title: "Ranking & Flags",   href: "/ranking",         icon: Sliders   },
       { title: "Email Templates",   href: "/email-templates", icon: Mail      },
       { title: "Pricing Page",      href: "/pricing-page",    icon: Megaphone },
+      { title: "Legal Documents",   href: "/legal-docs",      icon: Scale     },
       { title: "Configuration",     href: "/settings",        icon: Settings  },
     ],
   },

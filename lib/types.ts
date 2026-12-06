@@ -372,3 +372,61 @@ export interface AdminReportsData {
   teacherTrend:     Array<{ month: string; count: number }>;
   applicationTrend: Array<{ month: string; count: number }>;
 }
+
+// ── Legal documents (LEGAL_DOCS_PLAN M1 API) ──────────────
+export type LegalSlug = "teacher-terms" | "school-terms" | "privacy" | "cookies";
+export type LegalLocale = "ar" | "en";
+export type LegalDir = "rtl" | "ltr";
+
+export interface LegalPublisher { firstName?: string; lastName?: string; email?: string }
+
+export interface LegalPublishedMeta {
+  label: string;
+  versionNumber: number;
+  effectiveDate: string;
+  publishedAt: string;
+  publishedBy?: LegalPublisher;
+}
+
+export interface LegalListRow {
+  slug: LegalSlug;
+  locale: LegalLocale;
+  title: string;
+  hasDraft: boolean;
+  hasDraftChanges: boolean;
+  draftUpdatedAt?: string;
+  published: LegalPublishedMeta | null;
+}
+
+export interface LegalSnapshot extends LegalPublishedMeta {
+  title: string;
+  html: string;
+  dir: LegalDir;
+  changeNote?: string;
+}
+
+export interface LegalDraft {
+  title: string;
+  html: string;
+  dir: LegalDir;
+  updatedAt?: string;
+  updatedBy?: LegalPublisher | string | null;
+}
+
+export interface LegalLocaleDetail { draft: LegalDraft; published: LegalSnapshot | null }
+
+export interface LegalDocDetail {
+  slug: LegalSlug;
+  ar: LegalLocaleDetail;
+  en: LegalLocaleDetail;
+}
+
+export interface LegalHistoryItem extends LegalPublishedMeta { changeNote?: string }
+
+export interface LegalVersionDetail {
+  slug: LegalSlug;
+  versionNumber: number;
+  label: string;
+  ar: LegalSnapshot;
+  en: LegalSnapshot;
+}

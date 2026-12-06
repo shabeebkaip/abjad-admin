@@ -19,6 +19,7 @@ import {
   CalendarDays, Wallet, Tags, ListChecks, Receipt, CreditCard, FileText,
   BarChart3, Sliders, Settings, ShieldCheck, Bell, Check, LogOut,
   Search, ArrowRight, CornerDownLeft,
+  Scale,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSidebarCounts } from "@/hooks/use-sidebar-counts";
@@ -95,6 +96,7 @@ export function CommandPalette({ open, onOpenChange }: Props) {
     { id: "nav.jobs",           label: "Job Posts",         hint: "/content",          Icon: FileText,        group: "navigate", action: () => router.push("/content") },
     { id: "nav.reports",        label: "Reports & Export",  hint: "/reports",          Icon: BarChart3,       group: "navigate", action: () => router.push("/reports") },
     { id: "nav.ranking",        label: "Ranking & Flags",   hint: "/ranking",          Icon: Sliders,         group: "navigate", action: () => router.push("/ranking") },
+    { id: "nav.legal",          label: "Go to Legal Documents", hint: "/legal-docs", Icon: Scale,           group: "navigate", action: () => router.push("/legal-docs") },
     { id: "nav.settings",       label: "Configuration",     hint: "/settings",         Icon: Settings,        group: "navigate", action: () => router.push("/settings") },
     { id: "nav.audit",          label: "Audit Log",         hint: "/administration/audit-log", Icon: ShieldCheck, group: "navigate", action: () => router.push("/administration/audit-log") },
     { id: "nav.notifications",  label: "Notifications",     hint: "/notifications",    Icon: Bell,            group: "navigate", action: () => router.push("/notifications") },
